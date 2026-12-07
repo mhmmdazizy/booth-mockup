@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exhibition Booth 3D — Kavling 11 m · 6 Booth & Banner Seamless 360° (21×2 m)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <div id="viewport"></div>
+
+  <!-- Projected 3D Architectural Dimensions & Booth Badges -->
+  <div id="labels-layer"></div>
+
+  <!-- Minimal Top-Left Brand Header -->
+  <header class="brand-header glass">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+        <path d="M2 17l10 5 10-5" />
+        <path d="M2 12l10 5 10-5" />
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Exhibition Booth 3D</div>
+      <div class="brand-sub">Kavling 11 m (±0,6 m Explore) · 6 Booth · Banner 21×2 m</div>
+    </div>
+  </header>
+
+  <!-- Minimal Camera Preset & Explore Bar -->
+  <nav class="camera-bar glass" aria-label="Sudut Kamera & Simulasi">
+    <button type="button" class="cam-btn active" data-cam="iso">Isometrik</button>
+    <button type="button" class="cam-btn" data-cam="top">Top View</button>
+    <button type="button" class="cam-btn" data-cam="single">1 Booth</button>
+    <button type="button" class="cam-btn" data-cam="curve">Ujung Lengkung</button>
+    <button type="button" class="cam-btn cam-btn-explore" data-cam="explore">
+      <span class="pulse-dot" aria-hidden="true"></span>Explore 360°
+    </button>
+  </nav>
+
+  <!-- Floating Explore Simulation Control Bar (muncul saat simulasi Explore 360° aktif) -->
+  <div id="explore-bar" class="explore-bar glass" aria-live="polite">
+    <div class="explore-status">
+      <span class="pulse-dot live" aria-hidden="true"></span>
+      <span id="explore-zone-label" class="explore-zone">Sisi A · Melewati Booth 01</span>
+    </div>
+    <div class="explore-actions">
+      <button type="button" id="explore-pov-btn" class="exp-pill active">Mode: Tur POV</button>
+      <button type="button" id="explore-pause-btn" class="exp-pill">Jeda</button>
+      <button type="button" id="explore-stop-btn" class="exp-pill stop" title="Hentikan Simulasi">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Minimalist Inspector Drawer (Menu Tampilan) -->
+  <aside id="inspector-drawer" class="inspector glass">
+    <div class="inspector-head">
+      <span class="inspector-title">Tampilan</span>
+      <button type="button" id="drawer-toggle" class="icon-btn" title="Tutup / Buka Panel" aria-expanded="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <line x1="15" y1="3" x2="15" y2="21" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="inspector-body">
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>Simulasi Explore 360°<small>Pengunjung berjalan muterin lantai 11 m</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-explore-sim" /><span class="slider"></span></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Kamera Tur POV (Eye Level)<small>Ikuti pandangan pengunjung 1,62 m muterin booth</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-explore-pov" /><span class="slider"></span></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Dimensi & Badge Booth<small>Garis ukuran 11 m (0,6+9,8+0,6 m) & pin B1–B6</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-dimensions" checked /><span class="slider"></span></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Furnitur 6 Booth<small>Meja, 2 kursi, TV 55", counter, rak publikasi & poster</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-furniture" checked /><span class="slider"></span></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Lampu Sorot (10 Unit)<small>5 lampu LED per sisi (jarak merata 1,80 m)</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-spotlights" checked /><span class="slider"></span></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Skala Manusia Statis (1,70 m)<small>Referensi tinggi pengunjung di lorong samping</small></span>
+          <span class="switch"><input type="checkbox" id="toggle-humans" /><span class="slider"></span></span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Selected Booth Floating Inspector Card -->
+  <div id="booth-detail-card" class="booth-card glass">
+    <div class="booth-card-head">
+      <div>
+        <div id="booth-card-title" class="booth-card-title">Booth 01</div>
+        <div id="booth-card-sub" class="booth-card-sub">Sisi A · Ujung Kiri</div>
+      </div>
+      <button type="button" id="booth-card-close" class="icon-btn" title="Tutup">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div id="booth-card-specs" class="booth-specs-grid"></div>
+  </div>
+
+  <!-- Live Bottom-Left Engineering Spec Strip -->
+  <footer class="metrics-strip glass" aria-label="Ringkasan Dimensi Live">
+    <div class="metric-item">
+      <span class="metric-label">Kavling (0,6+9,8+0,6 m)</span>
+      <span id="metric-footprint" class="metric-value">11,0 × 4,80 m</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">Banner Aktif (File 21 m)</span>
+      <span id="metric-banner" class="metric-value">20,51 m (+49 cm bleed)</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">Datar Booth</span>
+      <span id="metric-corner-flat" class="metric-value">3,00 m</span>
+    </div>
+    <div id="metric-depth-card" class="metric-item warn">
+      <span class="metric-label">Lorong Samping</span>
+      <span id="metric-depth" class="metric-value">0,60 m</span>
+    </div>
+  </footer>
+
+  <!-- Subtle Orbit Hint -->
+  <div id="interaction-hint" class="hint-pill">Seret putar · Scroll zoom · Klik B1–B6 atau Explore 360°</div>
+
+  <script src="./assets/bundle.js"></script>
+</body>
+</html>

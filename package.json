@@ -1,0 +1,16 @@
+{
+  "name": "booth-3d-viewer",
+  "version": "1.0.0",
+  "description": "Interactive 3D Web Viewer for 6 Exhibition Booths (2x3m) & 360-degree Seamless Banner",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --outfile=assets/bundle.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
